@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Track connected account risks and manage recovery in a local workspace.">
+    <title>Account Domino</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="site-header" aria-label="Account Domino header">
+        <a class="brand" href="#landing" aria-label="Account Domino home">
+          <span class="brand-mark" aria-hidden="true"><span></span></span>
+          <span>Account Domino</span>
+        </a>
+        <div class="language-actions">
+          <span class="privacy-badge">Fictional data only</span>
+          <button class="quiet-button" data-language type="button" lang="zh-Hans">中文</button>
+        </div>
+      </header>
+
+      <main id="landing" class="landing">
+        <section class="hero" aria-labelledby="hero-title">
+          <h1 id="hero-title">Map your account exposure.</h1>
+          <p class="hero-copy">
+            Track password exposure across connected accounts and choose a recovery action.
+          </p>
+
+          <div class="incident-card" aria-labelledby="incident-title">
+            <div class="incident-copy">
+              <p class="incident-label">Demo workspace</p>
+              <h2 id="incident-title">Account risk workspace</h2>
+              <p class="incident-detail">Open an account to update its status and review linked risks.</p>
+            </div>
+          </div>
+
+          <button id="explore-button" class="primary-action" type="button">Open risk map</button>
+        </section>
+      </main>
+
+      <main id="workspace" class="workspace" hidden aria-label="Account Domino scenario">
+        <aside class="workspace-rail" aria-label="Account workspace">
+          <a class="brand workspace-brand" href="#landing" data-return-home aria-label="Return to Account Domino home">
+            <span class="brand-mark" aria-hidden="true"><span></span></span>
+            <span>Account Domino</span>
+          </a>
+
+          <div class="scenario-summary">
+            <p class="scenario-name">Risk overview</p>
+          </div>
+
+          <p class="rail-footnote"><span aria-hidden="true">●</span> Runs locally with fictional data</p>
+        </aside>
+
+        <section class="workspace-content" aria-labelledby="workspace-title">
+          <header class="workspace-heading">
+            <div>
+              <p class="workspace-eyebrow">Account exposure map</p>
+              <h1 id="workspace-title" tabindex="-1">Account risk management</h1>
+              <p class="workspace-intro">Select an account to update its status and see which connections need attention.</p>
+            </div>
+            <div class="language-actions">
+              <a id="back-home" class="quiet-button home-link" href="#landing">Back to home</a>
+              <button id="reset-layout" class="quiet-button" type="button">Reset layout</button>
+              <button class="quiet-button" data-language type="button" lang="zh-Hans">中文</button>
+            </div>
+          </header>
+
+          <section class="metric-row" aria-label="Current risk summary">
+            <article class="metric">
+              <span id="direct-count" class="metric-value">0</span>
+              <div><strong>Direct risk</strong><small id="direct-accounts"></small></div>
+            </article>
+            <article class="metric">
+              <span id="indirect-count" class="metric-value">0</span>
+              <div><strong>Indirect risk</strong><small id="indirect-accounts"></small></div>
+            </article>
+          </section>
+
+          <section class="graph-panel" aria-labelledby="graph-title">
+            <div class="graph-panel__header">
+              <div>
+                <h2 id="graph-title">Connected accounts</h2>
+              </div>
+              <ul class="graph-legend" aria-label="Graph legend">
+                <li><span class="legend-dot legend-dot--direct"></span>Direct risk</li>
+                <li><span class="legend-dot legend-dot--indirect"></span>Indirect risk</li>
+                <li><span class="legend-dot legend-dot--safe"></span>Account safe</li>
+                <li><span class="legend-line legend-line--password"></span>Shared password</li>
+                <li><span class="legend-line legend-line--recovery"></span>Recovery path</li>
+              </ul>
+              <button id="add-account" class="quiet-button" type="button" aria-haspopup="dialog" aria-controls="add-account-dialog">Add account</button>
+            </div>
+            <p id="graph-scroll-hint" class="graph-scroll-hint"><span>Drag an account to move it. Select it to view details.</span> <span class="graph-narrow-hint">Swipe the background or use the arrow keys to scroll across the map.</span></p>
+            <p id="graph-empty" class="graph-empty" hidden>No accounts on the map. Add an account to get started.</p>
+            <div id="workspace-graph-scroll" class="graph-scroll" tabindex="0" role="region" aria-label="Scrollable account map" aria-describedby="graph-scroll-hint">
+              <svg id="workspace-graph" class="account-graph" role="group" aria-label="Account exposure graph"></svg>
+            </div>
+          </section>
+          <section id="recovery-banner" class="recovery-banner" aria-label="Recovery options" hidden>
+            <div><strong>Recovery recommended</strong><p id="recovery-summary"></p></div>
+            <button id="open-recovery" class="primary-action" type="button" aria-haspopup="dialog">Best recovery option</button>
+          </section>
+          <p id="recovery-confirmation" tabindex="-1"></p>
+          <section class="selection-panel" aria-label="Selected account and explanation">
+            <div class="selection-copy">
+              <p class="panel-kicker">Selected account</p>
+              <h2 id="selected-account-name">Main Email</h2>
+              <p id="account-explanation"></p>
+            </div>
+            <div class="next-step-copy">
+              <p class="panel-kicker">Risk criteria</p>
+              <p>Red marks reports and their immediate connections. Orange marks accounts further away.</p>
+            </div>
+          </section>
+          <details class="model-note">
+            <summary>About this workspace</summary>
+            <p>Risk colors reflect links in this workspace. Recovery updates local sample records. Manage real passwords through the provider for each account.</p>
+          </details>
+        </section>
+        <dialog id="add-account-dialog" class="glass-panel add-account-dialog" aria-labelledby="add-account-title">
+          <header class="glass-heading">
+            <h2 id="add-account-title">Add a fictional account</h2>
+            <button id="close-add-account" class="glass-close" type="button" aria-label="Close add account">×</button>
+          </header>
+          <p>Use a made-up name. The workspace creates the example credentials.</p>
+          <form id="add-account-form">
+            <label for="add-name">Account name</label>
+            <input id="add-name" name="account-name" required maxlength="20" autocomplete="off" autofocus>
+            <label for="add-password-group">Password group</label>
+            <select id="add-password-group"></select>
+            <label for="add-recovery">Recovery account</label>
+            <select id="add-recovery"></select>
+            <small>Added accounts are kept until you reload.</small>
+            <p id="add-account-error" role="alert" hidden></p>
+            <button class="primary-action" type="submit">Add to map</button>
+          </form>
+        </dialog>
+        <section id="account-details-popover" class="glass-panel credential-popover" role="dialog" aria-labelledby="credential-title" hidden>
+          <header class="glass-heading">
+            <div>
+              <p class="panel-kicker">Fictional credentials</p>
+              <h2 id="credential-title"></h2>
+            </div>
+            <button id="close-account-details" class="glass-close" type="button" aria-label="Close account details">×</button>
+          </header>
+          <dl class="credential-fields">
+            <dt>Username</dt>
+            <dd id="credential-username"></dd>
+            <dt id="credential-password-label">Password</dt>
+            <dd class="credential-password-row">
+              <code id="credential-password">••••••••••••</code>
+              <button id="toggle-password" class="quiet-button" type="button" aria-controls="credential-password">Show password</button>
+            </dd>
+            <dt>Recovery account</dt>
+            <dd id="credential-recovery"></dd>
+          </dl>
+          <fieldset class="account-status">
+            <legend>Report account status</legend>
+            <button id="report-leak" class="quiet-button" type="button" aria-pressed="false">Password leaked</button>
+            <button id="mark-safe" class="quiet-button" type="button" aria-pressed="true">Account safe</button>
+            <p id="selected-risk"></p>
+          </fieldset>
+          <button id="open-delete-account" class="quiet-button danger-button" type="button" aria-haspopup="dialog" aria-controls="delete-account-dialog">Delete account</button>
+        </section>
+        <dialog id="delete-account-dialog" class="glass-panel add-account-dialog" aria-labelledby="delete-account-title" aria-describedby="delete-account-summary">
+          <header class="glass-heading">
+            <h2 id="delete-account-title">Delete account?</h2>
+          </header>
+          <p id="delete-account-summary"></p>
+          <form id="delete-account-form" class="delete-account-actions">
+            <button id="cancel-delete-account" class="quiet-button" type="button" autofocus>Cancel</button>
+            <button id="confirm-delete-account" class="quiet-button danger-button" type="submit">Delete account</button>
+          </form>
+        </dialog>
+        <dialog id="recovery-dialog" class="glass-panel add-account-dialog" aria-labelledby="recovery-title">
+          <header class="glass-heading">
+            <div>
+              <h2 id="recovery-title">Confirm recovery</h2>
+            </div>
+            <button id="close-recovery" class="glass-close" type="button" aria-label="Close recovery dialog">×</button>
+          </header>
+          <form id="recovery-form">
+            <fieldset class="protection-options">
+              <legend>Choose how to resolve the risk</legend>
+              <label><input type="radio" name="method" value="targeted" checked><span><strong>Replace exposed passwords</strong><small>Recommended. Update reported accounts and others using the same password.</small></span></label>
+              <label><input type="radio" name="method" value="all"><span><strong>Replace passwords for all affected accounts</strong><small>Also update accounts with linked risk.</small></span></label>
+            </fieldset>
+            <p id="recovery-targets" class="drawer-results" aria-live="polite"></p>
+            <fieldset class="recovery-passwords" aria-describedby="new-password-help">
+              <legend>New passwords</legend>
+              <p id="new-password-help">Enter a different example password for each account. Use fictional passwords only.</p>
+              <div id="new-password-fields"></div>
+            </fieldset>
+            <p id="recovery-error" role="alert" hidden></p>
+            <button class="primary-action" type="submit">Confirm and recover</button>
+          </form>
+        </dialog>
+      </main>
+      <p id="status-live" class="visually-hidden" aria-live="polite"></p>
+    </div>
+    <script src="scenario.js"></script>
+    <script src="graph.js"></script>
+    <script src="risk.js"></script>
+    <script src="language.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
